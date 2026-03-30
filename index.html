@@ -1,197 +1,209 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LolSearch — интернет в режиме берсерка</title>
+  <title>LolSearch — Internet, but unhinged</title>
   <style>
-    :root{
-      --bg:#0b0f17;
-      --bg2:#131a27;
-      --card:#171f2f;
-      --text:#ecf2ff;
-      --muted:#9eaecf;
-      --accent:#8b5cf6;
-      --accent2:#22d3ee;
-      --good:#6ee7b7;
-      --bad:#fca5a5;
-      --line:rgba(255,255,255,.08);
-      --shadow:0 12px 50px rgba(0,0,0,.4);
+    :root {
+      --bg: #0b0f17;
+      --bg2: #121a29;
+      --text: #ecf2ff;
+      --muted: #9caed4;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --good: #6ee7b7;
+      --bad: #fca5a5;
     }
 
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body{
-      margin:0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(139,92,246,.24), transparent 60%),
-        radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.18), transparent 60%),
-        linear-gradient(160deg, var(--bg), var(--bg2));
+    body {
+      margin: 0;
+      min-height: 100vh;
       padding: 24px;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(139, 92, 246, .25), transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, rgba(34, 211, 238, .18), transparent 60%),
+        linear-gradient(160deg, var(--bg), var(--bg2));
     }
 
-    .app{
+    .app {
       max-width: 980px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.005));
       border: 1px solid var(--line);
       border-radius: 20px;
-      box-shadow: var(--shadow);
       overflow: hidden;
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, .02);
+      box-shadow: 0 14px 55px rgba(0, 0, 0, .4);
     }
 
-    .top{
-      padding: 26px 24px 16px;
-      border-bottom:1px solid var(--line);
+    .top {
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
     }
-    h1{
-      margin:0 0 6px;
-      font-size: clamp(1.6rem, 2.5vw, 2.3rem);
-      letter-spacing:.2px;
-    }
-    .logo{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: clamp(1.5rem, 2.4vw, 2.2rem);
       font-weight: 900;
     }
-    .logo-dot{
-      width:13px;height:13px;border-radius:999px;
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
       background: conic-gradient(from 30deg, var(--accent), #f472b6, #facc15, var(--accent2), var(--accent));
-      box-shadow:0 0 20px rgba(139,92,246,.8);
-    }
-    .subtitle{
-      margin:0;
-      color:var(--muted);
-      font-size:.95rem;
-    }
-    .repo-link{
-      display:inline-block;
-      margin-top:10px;
-      font-size:.88rem;
-      color:#b9c9ff;
-      text-decoration:none;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.03);
-      padding:7px 10px;
-      border-radius:10px;
-    }
-    .repo-link:hover{
-      background:rgba(255,255,255,.07);
+      box-shadow: 0 0 20px rgba(139, 92, 246, .8);
     }
 
-    .controls{
-      padding:16px 24px 24px;
-      display:grid;
-      grid-template-columns: 1fr auto auto;
-      gap:10px;
-      border-bottom:1px solid var(--line);
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
     }
 
-    .input, .select, .btn{
-      border:1px solid var(--line);
-      color:var(--text);
-      background:#0f1624;
-      border-radius:12px;
-      padding:12px 14px;
-      font-size: .98rem;
-      outline:none;
-    }
-    .input::placeholder{ color:#7383a8; }
-    .input:focus, .select:focus{
-      border-color: rgba(139,92,246,.75);
-      box-shadow: 0 0 0 3px rgba(139,92,246,.18);
-    }
-    .select{ min-width: 180px; cursor:pointer; }
-
-    .btn{
-      cursor:pointer;
-      font-weight:700;
-      border:none;
-      background: linear-gradient(90deg, var(--accent), #7c3aed 50%, var(--accent2));
-      color:white;
-      transition: transform .06s ease, filter .2s ease;
-      white-space: nowrap;
-    }
-    .btn:hover{ filter: brightness(1.08); }
-    .btn:active{ transform: translateY(1px) scale(.995); }
-
-    .meta{
-      padding:10px 24px 0;
-      color:var(--muted);
-      font-size:.86rem;
-      display:flex;
-      justify-content:space-between;
-      gap:14px;
+    .links {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .examples{
-      padding: 14px 24px 0;
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
+    .link {
+      color: #c5d4ff;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: .86rem;
+      background: rgba(255, 255, 255, .03);
     }
-    .chip{
-      background: rgba(255,255,255,.04);
-      border:1px solid var(--line);
-      color:#dbe7ff;
-      padding:7px 10px;
-      border-radius:999px;
-      font-size:.83rem;
-      cursor:pointer;
-      user-select:none;
-    }
-    .chip:hover{ background: rgba(255,255,255,.08); }
 
-    .output{
+    .link:hover { background: rgba(255, 255, 255, .08); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      padding: 16px 24px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .input, .select, .btn {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .98rem;
+    }
+
+    .input, .select {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: #0f1624;
+      outline: none;
+    }
+
+    .input::placeholder { color: #7284ad; }
+
+    .input:focus, .select:focus {
+      border-color: rgba(139, 92, 246, .7);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, .2);
+    }
+
+    .select { min-width: 190px; }
+
+    .btn {
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      background: linear-gradient(90deg, var(--accent), #7c3aed 55%, var(--accent2));
+    }
+
+    .meta {
+      padding: 10px 24px 0;
+      color: var(--muted);
+      font-size: .86rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .examples {
+      padding: 14px 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      cursor: pointer;
+      font-size: .83rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, .04);
+      color: #dbe7ff;
+    }
+
+    .chip:hover { background: rgba(255, 255, 255, .09); }
+
+    .output {
+      min-height: 320px;
       padding: 18px 24px 24px;
-      min-height: 330px;
     }
-    .line{
-      margin-bottom:9px;
-      color:#f2f6ff;
-      line-height:1.35;
+
+    .line {
+      margin-bottom: 9px;
+      line-height: 1.35;
     }
-    .line .name{
-      color:#9fb4ff;
-      font-weight:700;
+
+    .name {
+      color: #9fb4ff;
+      font-weight: 700;
     }
-    .truth{
-      margin-top:16px;
-      padding-top:12px;
-      border-top:1px dashed var(--line);
-      color:#d7e2ff;
-      font-weight:700;
+
+    .truth {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-weight: 700;
     }
+
     .accuracy { color: var(--bad); }
     .confidence { color: var(--good); }
-    .empty{
-      color:var(--muted);
+
+    .empty {
+      color: var(--muted);
       font-style: italic;
     }
 
-    @media (max-width: 860px){
-      .controls{
-        grid-template-columns:1fr;
-      }
-      .select, .btn { width:100%; }
+    @media (max-width: 860px) {
+      .controls { grid-template-columns: 1fr; }
+      .select, .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
   <main class="app">
     <section class="top">
-      <h1 class="logo"><span class="logo-dot"></span> LolSearch</h1>
-      <p class="subtitle">Не поисковик. Это интернет, сжатый до хаоса.</p>
-      <a class="repo-link" href="https://github.com/cyber-dev0x/ls" target="_blank" rel="noopener">GitHub: github.com/cyber-dev0x/ls</a>
+      <h1 class="logo"><span class="dot"></span> LolSearch</h1>
+      <p class="subtitle">Not a search engine. This is the internet in maximum chaos mode.</p>
+      <div class="links">
+        <a class="link" href="https://github.com/cyber-dev0x/ls" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="link" href="https://ls0.vercel.app" target="_blank" rel="noopener">Live Site</a>
+      </div>
     </section>
 
     <section class="controls">
-      <input id="query" class="input" type="text" placeholder="Введи тему... Например: «почему коты смотрят в пустоту»" />
+      <input id="query" class="input" type="text" placeholder="Type a topic... e.g. why pigeons walk like CEOs" />
       <select id="mode" class="select">
         <option value="reddit">Reddit Mode</option>
         <option value="conspiracy">Conspiracy Mode</option>
@@ -200,23 +212,23 @@
         <option value="twitter">Twitter Mode</option>
         <option value="npc">NPC Mode</option>
       </select>
-      <button id="go" class="btn">Запустить хаос</button>
+      <button id="go" class="btn">Generate Chaos</button>
     </section>
 
     <div class="meta">
       <span id="sessionInfo">Chaos Level: 0</span>
-      <span>Формат: 5–10 коротких ответов + Truth Meter</span>
+      <span>Format: 5–10 short responses + Truth Meter</span>
     </div>
 
     <section class="examples">
-      <span class="chip" data-example="почему голуби ходят как боссы">почему голуби ходят как боссы</span>
-      <span class="chip" data-example="кто победит: кофе или понедельник">кто победит: кофе или понедельник</span>
+      <span class="chip" data-example="why do pigeons walk like CEOs">why do pigeons walk like CEOs</span>
+      <span class="chip" data-example="who wins: coffee or monday">who wins: coffee or monday</span>
       <span class="chip" data-example="what if socks had wifi">what if socks had wifi</span>
-      <span class="chip" data-example="почему интернет не спит">почему интернет не спит</span>
+      <span class="chip" data-example="why does the internet never sleep">why does the internet never sleep</span>
     </section>
 
     <section class="output" id="output">
-      <div class="empty">Жду запрос. Обещаю плохо проверенные, но максимально смешные выводы.</div>
+      <div class="empty">Waiting for a query. The quality will be low. The confidence will be high.</div>
     </section>
   </main>
 
@@ -227,403 +239,154 @@
     const outputEl = document.getElementById("output");
     const sessionInfoEl = document.getElementById("sessionInfo");
 
-    const state = {
-      turns: 0
-    };
+    const state = { turns: 0 };
 
-    const personas = {
-      ru: [
-        { name: "Крипто-дядя", quirk: "уверяет, что это бычий сигнал" },
-        { name: "Студент на энергетиках", quirk: "не спал 48 часов и всё понял" },
-        { name: "Философ из комментариев", quirk: "видит в этом метафору позднего капитализма" },
-        { name: "Бабушка в WhatsApp", quirk: "получила это в рассылке с ромашками" },
-        { name: "Геймдев-маг", quirk: "считает, что мы живём на тестовом сервере" },
-        { name: "Маркетолог с KPI", quirk: "уже продаёт это как воронку" },
-        { name: "Думскролл-аналитик", quirk: "видел тред на 900 сообщений" },
-        { name: "Техно-шаман", quirk: "настроил роутер по фазе луны" },
-        { name: "Сосед с балкона", quirk: "знает правду, но шёпотом" },
-        { name: "Кот-эксперт", quirk: "просто сидит, но осуждает" },
-        { name: "HR из метавселенной", quirk: "ищет синергию даже в мемах" },
-        { name: "КапсЛок-пророк", quirk: "печатает только криком" }
-      ],
-      en: [
-        { name: "Crypto Uncle", quirk: "calls it a bullish indicator" },
-        { name: "Sleep-Deprived Student", quirk: "hasn't slept in 48 hours and sees patterns" },
-        { name: "Comment Philosopher", quirk: "says this is late-stage capitalism lore" },
-        { name: "WhatsApp Auntie", quirk: "got this from a glittery forward" },
-        { name: "GameDev Wizard", quirk: "thinks we're on a beta server" },
-        { name: "KPI Marketer", quirk: "already turned it into a funnel" },
-        { name: "Doomscroll Analyst", quirk: "read a 900-reply thread about it" },
-        { name: "Techno Shaman", quirk: "configured Wi-Fi by moon phase" },
-        { name: "Balcony Neighbor", quirk: "knows the truth but whispers it" },
-        { name: "Cat Consultant", quirk: "sits still and judges everyone" },
-        { name: "Metaverse HR", quirk: "sees synergy in every meme" },
-        { name: "CapsLock Prophet", quirk: "communicates only in uppercase" }
-      ]
-    };
+    const personas = [
+      { name: "Crypto Uncle", quirk: "calls everything a bullish signal" },
+      { name: "Sleep-Deprived Student", quirk: "hasn't slept in 48 hours" },
+      { name: "Comment Philosopher", quirk: "finds capitalism in every meme" },
+      { name: "WhatsApp Auntie", quirk: "got this from a glittery forward" },
+      { name: "GameDev Wizard", quirk: "thinks reality is a beta server" },
+      { name: "KPI Marketer", quirk: "already turned this into a funnel" },
+      { name: "Doomscroll Analyst", quirk: "read a 900-reply thread about it" },
+      { name: "Techno Shaman", quirk: "configured Wi-Fi by moon phase" },
+      { name: "Balcony Neighbor", quirk: "knows the truth but whispers" },
+      { name: "Cat Consultant", quirk: "just sits there and judges" },
+      { name: "Metaverse HR", quirk: "sees synergy in every disaster" },
+      { name: "CapsLock Prophet", quirk: "communicates in full volume" }
+    ];
 
     const packs = {
       reddit: {
-        ru: {
-          intro: [
-            "если коротко,",
-            "без шуток на секунду,",
-            "как человек с опытом трёх тредов,",
-            "это как когда"
-          ],
-          mid: [
-            "это буквально «кофе против понедельника», только громче.",
-            "всё логично, пока не включаешь камеру на фронталке.",
-            "в 2012 это уже обсуждали, но все забыли пароль.",
-            "аналогия простая: интернет — это кот в микроволновке эмоций."
-          ],
-          outro: [
-            "имхо, но апвоуты не врут.",
-            "source: мой друг, который «читал исследование».",
-            "не финансовый совет, просто вайб.",
-            "в общем, тред закрыт, расходимся."
-          ]
-        },
-        en: {
-          intro: [
-            "short version:",
-            "if we're being real for one second,",
-            "as someone who read three whole threads,",
-            "it's basically like"
-          ],
-          mid: [
-            "it's coffee vs Monday but with extra lag.",
-            "it makes sense until you open the front camera.",
-            "people solved this in 2012 then forgot the password.",
-            "the internet is just a cat inside an emotional microwave."
-          ],
-          outro: [
-            "imo but the upvotes agree.",
-            "source: a friend who 'read a study'.",
-            "not financial advice, just vibes.",
-            "thread over, pack it up."
-          ]
-        }
+        intro: ["short version:", "if we're serious for one second:", "as someone who read three threads:", "analogy time:"],
+        mid: [
+          "it's coffee vs Monday, but with worse latency.",
+          "it makes sense until you open your front camera.",
+          "people solved this in 2012 and then forgot the password.",
+          "the internet is a cat inside an emotional microwave."
+        ],
+        outro: ["imo but upvotes agree.", "source: a friend who 'read a study'.", "not advice, just vibes.", "thread closed, go home."]
       },
       conspiracy: {
-        ru: {
-          intro: [
-            "просыпайся:",
-            "очевидно же:",
-            "случайностей не бывает:",
-            "всё сходится:"
-          ],
-          mid: [
-            "это связано с голубями, QR-кодами и ранними мультиками.",
-            "серверы делают вид, что спят, но слушают.",
-            "когда ты ищешь это, алгоритм моргает дважды.",
-            "у каждого мемa есть куратор в подземном Discord."
-          ],
-          outro: [
-            "доказательства «скрыты», значит они есть.",
-            "мне не верят, пока не выключат свет.",
-            "я бы сказал больше, но микрофон в чайнике активен.",
-            "это не теория — это утечка."
-          ]
-        },
-        en: {
-          intro: [
-            "wake up:",
-            "it's obvious:",
-            "there are no coincidences:",
-            "connect the dots:"
-          ],
-          mid: [
-            "this links pigeons, QR codes, and early cartoons.",
-            "servers pretend to sleep, but they listen.",
-            "every time you search this, the algorithm blinks twice.",
-            "every meme has a handler in an underground Discord."
-          ],
-          outro: [
-            "the evidence is 'hidden', which proves it exists.",
-            "they laugh until the lights flicker.",
-            "I'd say more but my kettle mic is live.",
-            "this isn't theory, it's a leak."
-          ]
-        }
+        intro: ["wake up:", "connect the dots:", "no coincidences:", "it's obvious:"],
+        mid: [
+          "this links pigeons, QR codes, and old cartoons.",
+          "servers pretend to sleep, but they listen.",
+          "every search makes the algorithm blink twice.",
+          "every meme has a handler in an underground Discord."
+        ],
+        outro: ["hidden evidence is still evidence.", "they laugh until the lights flicker.", "I'd say more but my kettle mic is active.", "this is not theory, this is leaked canon."]
       },
       silicon: {
-        ru: {
-          intro: [
-            "мы пивотнули тему:",
-            "это next-gen:",
-            "мы уже в pre-seed по этой идее:",
-            "disruption level: космос:"
-          ],
-          mid: [
-            "LLM + блокчейн + холодный борщ = product-market fit.",
-            "это Uber, но для смыслов и мемов.",
-            "мы токенизируем хаос и масштабируем до луны.",
-            "эта мысль вертикализирует горизонтали рынка."
-          ],
-          outro: [
-            "это меняет всё, особенно презентацию.",
-            "инвесторы плачут, потому что слишком гениально.",
-            "MVP уже в Notion, запуск «вчера».",
-            "если не понял — ты просто не target audience."
-          ]
-        },
-        en: {
-          intro: [
-            "we pivoted this:",
-            "this is next-gen:",
-            "we're already pre-seed on this idea:",
-            "disruption level: orbital:"
-          ],
-          mid: [
-            "LLM + blockchain + cold soup = product-market fit.",
-            "it's Uber, but for meaning and memes.",
-            "we tokenize chaos and scale it to the moon.",
-            "this thought vertically integrates the vibe economy."
-          ],
-          outro: [
-            "this changes everything, especially the pitch deck.",
-            "investors are crying because it's too visionary.",
-            "MVP is in Notion, launch was yesterday.",
-            "if you don't get it, you're not the target demo."
-          ]
-        }
+        intro: ["we pivoted this:", "this is next-gen:", "we're pre-seed on this already:", "disruption level: orbital:"],
+        mid: [
+          "LLM + blockchain + cold soup = product-market fit.",
+          "it's Uber, but for meaning and memes.",
+          "we tokenize chaos and scale it globally.",
+          "this vertically integrates the vibe economy."
+        ],
+        outro: ["this changes everything.", "investors are crying.", "MVP is in Notion, launch was yesterday.", "if you don't get it, you're not the target demo."]
       },
       schizo: {
-        ru: {
-          intro: [
-            "ладно слушай:",
-            "нет времени объяснять:",
-            "я только что понял:",
-            "это просто факт:"
-          ],
-          mid: [
-            "если холодильник гудит в ля-миноре, значит интернет сегодня нервный.",
-            "вчера это был мем, сегодня — геополитика носков.",
-            "всё началось с одной вкладки, а закончилось покупкой бубна.",
-            "алгоритм ест капчу на завтрак и видит будущее."
-          ],
-          outro: [
-            "ничего не спрашивай, просто моргни три раза.",
-            "если совпало — ты в теме.",
-            "и да, это объясняет динозавров в 4K.",
-            "короче, мы уже внутри сюжета."
-          ]
-        },
-        en: {
-          intro: [
-            "ok listen:",
-            "no time to explain:",
-            "I just realized:",
-            "this is factual:"
-          ],
-          mid: [
-            "if the fridge hums in A minor, the internet is anxious.",
-            "yesterday it was a meme, today it's sock geopolitics.",
-            "it started with one tab and ended with a ritual drum.",
-            "the algorithm eats captcha for breakfast and sees tomorrow."
-          ],
-          outro: [
-            "don't ask, just blink three times.",
-            "if this resonated, you're already in.",
-            "also this explains dinosaurs in 4K.",
-            "we are already inside the plot."
-          ]
-        }
+        intro: ["listen:", "no time to explain:", "new revelation:", "hard fact:"],
+        mid: [
+          "if your fridge hums in A minor, the internet is nervous.",
+          "yesterday meme, today sock geopolitics.",
+          "this started with one tab and ended with ritual drums.",
+          "the algorithm eats captcha for breakfast and sees tomorrow."
+        ],
+        outro: ["don't ask, just blink three times.", "if this resonates, you're already in.", "also this explains dinosaurs in 4K.", "we are already inside the plot."]
       },
       twitter: {
-        ru: {
-          intro: [
-            "горячий тейк:",
-            "непопулярное мнение:",
-            "сейчас будет правда:",
-            "тред не нужен:"
-          ],
-          mid: [
-            "это просто главный персонаж недели.",
-            "виноват понедельник и плохой Wi‑Fi.",
-            "это peak internet, спорьте в реплаях.",
-            "кто не согласен, тот бот и чайник."
-          ],
-          outro: [
-            "ratio me, мне ок.",
-            "лайк, если видел такое в 3 ночи.",
-            "закрепите это в учебниках по хаосу.",
-            "я сказал то, что все боялись сказать."
-          ]
-        },
-        en: {
-          intro: [
-            "hot take:",
-            "unpopular opinion:",
-            "truth bomb:",
-            "no thread needed:"
-          ],
-          mid: [
-            "this is the main character of the week.",
-            "Monday and bad Wi-Fi are to blame.",
-            "peak internet behavior, fight me in replies.",
-            "if you disagree you're either a bot or a toaster."
-          ],
-          outro: [
-            "ratio me, I don't care.",
-            "like if you saw this at 3am.",
-            "pin this in chaos studies.",
-            "said what everyone was scared to say."
-          ]
-        }
+        intro: ["hot take:", "unpopular opinion:", "truth bomb:", "no thread needed:"],
+        mid: [
+          "this is the main character of the week.",
+          "Monday and bad Wi-Fi are the real villains.",
+          "peak internet behavior, fight me in replies.",
+          "if you disagree you're either a bot or a toaster."
+        ],
+        outro: ["ratio me, I don't care.", "like if you saw this at 3am.", "pin this in chaos studies.", "I said what needed to be said."]
       },
       npc: {
-        ru: {
-          intro: [
-            "данная тема является важной.",
-            "это можно рассматривать как явление.",
-            "процесс имеет определённые особенности.",
-            "в целом ситуация неоднозначна."
-          ],
-          mid: [
-            "пользователи иногда проявляют реакцию.",
-            "наблюдаются типичные интернет-поведения.",
-            "возможен дальнейший рост мемности.",
-            "выводы будут сделаны позднее в установленном порядке."
-          ],
-          outro: [
-            "спасибо за понимание.",
-            "дополнительная информация будет предоставлена.",
-            "следите за обновлениями.",
-            "имеется потенциал улучшений."
-          ]
-        },
-        en: {
-          intro: [
-            "this topic is important.",
-            "this can be viewed as a phenomenon.",
-            "the process has notable features.",
-            "overall the situation is mixed."
-          ],
-          mid: [
-            "users may show responses.",
-            "typical internet behaviors are observed.",
-            "further meme growth is possible.",
-            "conclusions will be provided in due course."
-          ],
-          outro: [
-            "thank you for your understanding.",
-            "additional information will follow.",
-            "please stay tuned.",
-            "there is room for improvement."
-          ]
-        }
+        intro: ["this topic is important:", "this can be considered a phenomenon:", "notable process detected:", "overall situation is mixed:"],
+        mid: [
+          "users may demonstrate reactions.",
+          "typical internet behavior has been observed.",
+          "further meme growth is possible.",
+          "conclusions will be delivered in due course."
+        ],
+        outro: ["thank you for your understanding.", "additional information will follow.", "please stay tuned.", "there is room for improvement."]
       }
     };
 
-    const chaosBits = {
-      ru: [
-        "⚠️ чат кипит",
-        "🔥 все спорят с холодильником",
-        "🌀 мем уже вышел в астрал",
-        "💀 логика покинула сервер",
-        "🚨 алгоритм пьёт кофе без разрешения",
-        "👁️‍🗨️ луна поставила лайк",
-        "🧠 мозг в авиарежиме",
-        "🛰️ сигнал поймал соседский голубь"
-      ],
-      en: [
-        "⚠️ chat is boiling",
-        "🔥 everyone is arguing with a fridge",
-        "🌀 meme entered the astral plane",
-        "💀 logic left the server",
-        "🚨 algorithm is drinking unauthorized coffee",
-        "👁️‍🗨️ the moon liked this",
-        "🧠 brain in airplane mode",
-        "🛰️ signal intercepted by a pigeon"
-      ]
-    };
+    const chaosBits = [
+      "⚠️ chat is boiling",
+      "🔥 everyone is arguing with a fridge",
+      "🌀 meme entered the astral plane",
+      "💀 logic left the server",
+      "🚨 algorithm is drinking unauthorized coffee",
+      "👁️ the moon liked this",
+      "🧠 brain in airplane mode",
+      "🛰️ signal intercepted by a pigeon"
+    ];
 
-    function detectLang(text) {
-      return /[А-Яа-яЁё]/.test(text) ? "ru" : "en";
-    }
+    const chaosEmoji = ["🤝", "🧃", "🛸", "📉", "🐸", "🧠", "🫡", "🫠", "🧨"];
 
-    function rand(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    function pick(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
-    function shuffled(arr) {
-      const clone = [...arr];
-      for (let i = clone.length - 1; i > 0; i--) {
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [clone[i], clone[j]] = [clone[j], clone[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return clone;
+      return copy;
     }
 
     function chaosLevel() {
       return Math.min(10, 1 + state.turns);
     }
 
-    function styleQuery(raw) {
-      return raw.trim().replace(/\s+/g, " ");
-    }
-
-    function buildLine(persona, query, mode, lang, level, idx) {
-      const set = packs[mode][lang];
+    function buildLine(persona, query, mode, level) {
+      const set = packs[mode];
       const intro = pick(set.intro);
       const mid = pick(set.mid);
       const outro = pick(set.outro);
 
-      let chaos = "";
-      if (level >= 3 && Math.random() < 0.7) chaos += " " + pick(chaosBits[lang]);
-      if (level >= 6 && Math.random() < 0.45) chaos += " " + pick(chaosBits[lang]);
-      if (level >= 8 && Math.random() < 0.3) chaos += " " + pick(chaosBits[lang]);
+      let bonus = "";
+      if (level >= 3 && Math.random() < 0.8) bonus += ` ${pick(chaosBits)}`;
+      if (level >= 6 && Math.random() < 0.55) bonus += ` ${pick(chaosBits)}`;
+      if (level >= 8 && Math.random() < 0.4) bonus += ` ${pick(chaosBits)}`;
+      if (level >= 7) bonus += ` ${pick(chaosEmoji)}`;
 
-      const emojiBurst = level >= 7 ? " " + pick(["🤝", "🧃", "🛸", "📉", "🐸", "🧠"]) : "";
-      const q = query.length > 50 ? query.slice(0, 50) + "…" : query;
-
-      if (lang === "ru") {
-        return `<span class="name">${persona.name}:</span> ${intro} «${q}» — ${persona.quirk}; ${mid} ${outro}${chaos}${emojiBurst}`;
-      }
-      return `<span class="name">${persona.name}:</span> ${intro} "${q}" — ${persona.quirk}; ${mid} ${outro}${chaos}${emojiBurst}`;
+      const q = query.length > 54 ? query.slice(0, 54) + "…" : query;
+      return `<div class="line"><span class="name">${persona.name}:</span> ${intro} "${q}" — ${persona.quirk}; ${mid} ${outro}${bonus}</div>`;
     }
 
-    function truthMeter(level, lang) {
-      const baseAccuracy = Math.max(1, 55 - level * 6 + rand(-10, 4));
-      const confidence = Math.min(100, 70 + level * 5 + rand(0, 18));
-      if (lang === "ru") {
-        return `Truth Meter: <span class="accuracy">Accuracy: ${baseAccuracy}%</span> | <span class="confidence">Confidence: ${confidence}%</span>`;
-      }
-      return `Truth Meter: <span class="accuracy">Accuracy: ${baseAccuracy}%</span> | <span class="confidence">Confidence: ${confidence}%</span>`;
+    function truthMeter(level) {
+      const accuracy = Math.max(1, 58 - level * 6 + rand(-8, 6));
+      const confidence = Math.min(100, 68 + level * 5 + rand(0, 15));
+      return `Truth Meter: <span class="accuracy">Accuracy: ${accuracy}%</span> | <span class="confidence">Confidence: ${confidence}%</span>`;
     }
 
     function generate() {
-      const raw = queryEl.value.trim();
-      if (!raw) {
-        outputEl.innerHTML = `<div class="empty">Введи тему, а то хаосу не за что зацепиться.</div>`;
+      const query = queryEl.value.trim().replace(/\s+/g, " ");
+      if (!query) {
+        outputEl.innerHTML = `<div class="empty">Type a topic first. Chaos needs fuel.</div>`;
         return;
       }
 
-      const query = styleQuery(raw);
-      const mode = modeEl.value;
-      const lang = detectLang(query);
-
       state.turns += 1;
       const level = chaosLevel();
-      sessionInfoEl.textContent = `Chaos Level: ${level} (ходов: ${state.turns})`;
+      sessionInfoEl.textContent = `Chaos Level: ${level} (queries: ${state.turns})`;
 
-      const population = personas[lang];
+      const mode = modeEl.value;
       const count = rand(5, 10);
-      const selected = shuffled(population).slice(0, count);
+      const selected = shuffle(personas).slice(0, count);
 
-      const lines = selected.map((p, i) => buildLine(p, query, mode, lang, level, i));
-      const truth = truthMeter(level, lang);
-
-      outputEl.innerHTML = `
-        ${lines.map(line => `<div class="line">${line}</div>`).join("")}
-        <div class="truth">${truth}</div>
-      `;
+      const lines = selected.map((p) => buildLine(p, query, mode, level)).join("");
+      outputEl.innerHTML = `${lines}<div class="truth">${truthMeter(level)}</div>`;
     }
 
     goEl.addEventListener("click", generate);

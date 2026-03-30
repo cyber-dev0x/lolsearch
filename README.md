@@ -7,7 +7,8 @@ It does **not** try to be factual. It generates 5–10 absurd, internet-style re
 ## Live Demo
 
 - Website: https://ls0.vercel.app
-- Legacy repo (old): https://github.com/cyber-dev0x/ls
+- Repository: https://github.com/cyber-dev0x/lolsearch
+- Legacy repo (archived): https://github.com/cyber-dev0x/ls
 
 ## Modes
 
